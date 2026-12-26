@@ -1,5 +1,5 @@
 // Offline-Cache. Bei jeder neuen Fassung die Versionsnummer erhöhen.
-const CACHE = 'blubb-1';
+const CACHE = 'blubb-2';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'js/game.js', 'js/art.js', 'js/physics.js', 'js/sound.js', 'js/pwa.js',
   'fonts/grandstander.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
