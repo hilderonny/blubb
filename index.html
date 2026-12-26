@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Blubb!</title>
+<meta name="claude:search" content="Blubb! is a merge game in German: a pelican drops round sea animals into a beach aquarium, and two of the same kind fuse into the next bigger one, from pearl to whale. It has physics, chains, quests, pearls, power-ups and an illustrated beach that turns to sunset and night. Similar to Suika or the watermelon game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2aa9e0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blubb!">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="modal title">
+<canvas id="stage" tabindex="0" aria-label="Spielfeld. Mit den Pfeiltasten zielen, mit der Leertaste fallen lassen."></canvas>
+
+<header id="top">
+  <button id="pause" class="round" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div class="score"><strong id="score">0</strong><small>Rekord <b id="best">0</b></small></div>
+  <div class="next"><small>Als Nächstes</small><span id="next"></span></div>
+</header>
+
+<footer id="bottom">
+  <div class="row">
+    <div id="quest" role="group"><span id="q-pic"></span><b id="q-txt"></b><i class="pearl"></i><b id="q-pay"></b></div>
+    <div id="pearls" title="Deine Perlen"><i class="pearl"></i><b id="pearl-n">0</b></div>
+  </div>
+  <div class="powers">
+    <button id="wave"><svg viewBox="0 0 32 32"><path d="M3 13c4-6 8-6 12 0s8 6 14-1M3 22c4-6 8-6 12 0s8 6 14-1"/></svg><span>Welle</span><em><i class="pearl"></i>6</em></button>
+    <button id="net"><svg viewBox="0 0 32 32"><path d="M18 14 28 4M4 15c3-5 11-7 16-2 3 4 1 11-4 14C8 28 3 22 4 15Zm3 8 11-11M5 16l11 11M10 12l9 9"/></svg><span>Kescher</span><em><i class="pearl"></i>8</em></button>
+    <button id="grow"><svg viewBox="0 0 32 32"><path d="M16 27V6M7 15l9-9 9 9M8 27h16"/></svg><span>Wachsen</span><em><i class="pearl"></i>12</em></button>
+  </div>
+  <div id="chain" aria-hidden="true"></div>
+</footer>
+
+<p id="hint" role="status"></p>
+<div id="toast" role="status"><span id="t-pic"></span><p><b id="t-a"></b><span id="t-b"></span></p></div>
+
+<section id="home" class="sheet" aria-label="Start">
+  <h1>Blubb!</h1>
+  <div class="panel">
+    <p>Lass Meerestiere ins Becken fallen. Zwei gleiche verschmelzen zum nächstgrößeren, von der Perle bis zum Wal.</p>
+    <button id="play" class="go">Spielen</button>
+    <button id="fresh" class="alt" hidden>Neues Spiel</button>
+    <button id="install" class="alt" hidden>App installieren</button>
+    <p id="ios" class="small" hidden>Als App installieren: Teilen antippen, dann „Zum Home-Bildschirm“.</p>
+    <p id="h-best" class="small"></p>
+  </div>
+</section>
+
+<section id="menu" class="sheet" role="dialog" aria-label="Pause" hidden>
+  <div class="panel">
+    <h2>Pause</h2>
+    <button class="sw" role="switch" data-t="sound">Klänge</button>
+    <button class="sw" role="switch" data-t="music">Musik</button>
+    <button id="resume" class="go">Weiter</button>
+    <button class="alt" data-album>Tieralbum</button>
+    <button id="restart" class="alt">Neu anfangen</button>
+  </div>
+</section>
+
+<section id="album" class="sheet" role="dialog" aria-label="Tieralbum" hidden>
+  <div class="panel big"><h2>Tieralbum</h2><div id="album-grid"></div><button id="album-x" class="go">Zurück</button></div>
+</section>
+
+<section id="over" class="sheet" role="dialog" aria-label="Spiel vorbei" hidden>
+  <div class="panel">
+    <div id="o-pic"></div>
+    <h2>Das Becken ist voll</h2>
+    <strong id="o-score">0</strong>
+    <p id="o-rec"></p><p id="o-top" class="small"></p>
+    <button id="again" class="go">Nochmal spielen</button>
+    <button class="alt" data-album>Tieralbum</button>
+  </div>
+</section>
+<script type="module" src="js/game.js"></script>
+<script type="module" src="js/pwa.js"></script>
+</body>
+</html>

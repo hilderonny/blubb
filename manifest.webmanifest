@@ -1,0 +1,11 @@
+{
+  "name": "Blubb!", "short_name": "Blubb!", "lang": "de", "id": "/mergegame/", "start_url": "./", "scope": "./",
+  "description": "Lass Meerestiere ins Aquarium fallen und verschmelze sie bis zum Wal.",
+  "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any",
+  "background_color": "#2aa9e0", "theme_color": "#2aa9e0", "categories": ["games", "casual"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
