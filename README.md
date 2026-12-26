@@ -1,6 +1,6 @@
 # Blubb!
 
-Spielen: https://hilderonny.github.io/mergegame/
+Spielen: https://hilderonny.github.io/blubb/
 
 Merge Game als installierbare Web-App. Reines HTML, CSS und JavaScript, kein Build-Schritt.
 
